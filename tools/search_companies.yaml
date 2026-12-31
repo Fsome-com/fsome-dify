@@ -1,0 +1,129 @@
+identity:
+  name: search_companies
+  author: fsome
+  label:
+    en_US: Search companies
+description:
+  human:
+    en_US: "Find companies by name, keyword, country, industry, size, revenue or recent funding. Give at least one filter."
+  llm: "Find companies by name, keyword, country, industry, size, revenue or recent funding. Give at least one filter."
+parameters:
+  - name: name
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Name
+    human_description:
+      en_US: "How the company name starts."
+    llm_description: "How the company name starts."
+  - name: keywords
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Keywords
+    human_description:
+      en_US: "Words in the company description, separated by commas, for example: fintech, payments."
+    llm_description: "Words in the company description, separated by commas, for example: fintech, payments."
+  - name: countries
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Countries
+    human_description:
+      en_US: "Headquarters countries, separated by commas."
+    llm_description: "Headquarters countries, separated by commas."
+  - name: industries
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Industries
+    human_description:
+      en_US: "FSOME industry names, separated by commas."
+    llm_description: "FSOME industry names, separated by commas."
+  - name: employees_min
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Employees from
+    human_description:
+      en_US: "Smallest number of employees."
+    llm_description: "Smallest number of employees."
+  - name: employees_max
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Employees to
+    human_description:
+      en_US: "Largest number of employees."
+    llm_description: "Largest number of employees."
+  - name: revenue_min
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Revenue from
+    human_description:
+      en_US: "Smallest annual revenue in US dollars."
+    llm_description: "Smallest annual revenue in US dollars."
+  - name: revenue_max
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Revenue to
+    human_description:
+      en_US: "Largest annual revenue in US dollars."
+    llm_description: "Largest annual revenue in US dollars."
+  - name: last_funding_within
+    type: select
+    required: false
+    form: llm
+    label:
+      en_US: Last funding
+    human_description:
+      en_US: "Only companies whose last funding round was announced in this period."
+    llm_description: "Only companies whose last funding round was announced in this period."
+    options:
+      - value: past30
+        label:
+          en_US: Past 30 days
+      - value: past90
+        label:
+          en_US: Past 90 days
+      - value: past1y
+        label:
+          en_US: Past year
+      - value: past2y
+        label:
+          en_US: Past 2 years
+      - value: past5y
+        label:
+          en_US: Past 5 years
+  - name: limit
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Number of records
+    human_description:
+      en_US: "Records to return, 1 to 100. Each record costs one FSOME credit."
+    llm_description: "Records to return, 1 to 100. Each record costs one FSOME credit."
+    default: 10
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Next page
+    human_description:
+      en_US: "next_cursor of the previous answer, to read the next page."
+    llm_description: "next_cursor of the previous answer, to read the next page."
+extra:
+  python:
+    source: tools/search_companies.py

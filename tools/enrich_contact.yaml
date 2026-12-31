@@ -1,0 +1,49 @@
+identity:
+  name: enrich_contact
+  author: fsome
+  label:
+    en_US: Enrich contact
+description:
+  human:
+    en_US: "Look one person up by work email, by LinkedIn profile, or by full name and company domain. Costs one FSOME credit when the person is found."
+  llm: "Look one person up by work email, by LinkedIn profile, or by full name and company domain. Costs one FSOME credit when the person is found."
+parameters:
+  - name: email
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Work email
+    human_description:
+      en_US: "Work email of the person."
+    llm_description: "Work email of the person."
+  - name: linkedin_url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: LinkedIn profile
+    human_description:
+      en_US: "LinkedIn profile URL of the person."
+    llm_description: "LinkedIn profile URL of the person."
+  - name: name
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Full name
+    human_description:
+      en_US: "Full name, together with the company domain."
+    llm_description: "Full name, together with the company domain."
+  - name: domain
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Company domain
+    human_description:
+      en_US: "Company website domain, together with the full name."
+    llm_description: "Company website domain, together with the full name."
+extra:
+  python:
+    source: tools/enrich_contact.py

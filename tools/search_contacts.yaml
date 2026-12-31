@@ -1,0 +1,122 @@
+identity:
+  name: search_contacts
+  author: fsome
+  label:
+    en_US: Search contacts
+description:
+  human:
+    en_US: "Find business contacts by job title, level, department, place or company. Give at least one filter."
+  llm: "Find business contacts by job title, level, department, place or company. Give at least one filter."
+parameters:
+  - name: job_titles
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Job titles
+    human_description:
+      en_US: "Job titles, separated by commas, for example: head of sales, sales director."
+    llm_description: "Job titles, separated by commas, for example: head of sales, sales director."
+  - name: levels
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Levels
+    human_description:
+      en_US: "Levels, separated by commas: board, c_level, vp, director, manager, staff."
+    llm_description: "Levels, separated by commas: board, c_level, vp, director, manager, staff."
+  - name: departments
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Departments
+    human_description:
+      en_US: "Departments, separated by commas, for example: Sales, Marketing."
+    llm_description: "Departments, separated by commas, for example: Sales, Marketing."
+  - name: countries
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Countries
+    human_description:
+      en_US: "Countries the person is in, separated by commas, for example: Germany, France."
+    llm_description: "Countries the person is in, separated by commas, for example: Germany, France."
+  - name: company_domains
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Company domains
+    human_description:
+      en_US: "Company website domains, separated by commas, for example: example.com."
+    llm_description: "Company website domains, separated by commas, for example: example.com."
+  - name: industries
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Industries
+    human_description:
+      en_US: "FSOME industry names, separated by commas."
+    llm_description: "FSOME industry names, separated by commas."
+  - name: employees_min
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Employees from
+    human_description:
+      en_US: "Smallest number of employees."
+    llm_description: "Smallest number of employees."
+  - name: employees_max
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Employees to
+    human_description:
+      en_US: "Largest number of employees."
+    llm_description: "Largest number of employees."
+  - name: has_email
+    type: boolean
+    required: false
+    form: llm
+    label:
+      en_US: Has a work email
+    human_description:
+      en_US: "Only contacts with a verified work email."
+    llm_description: "Only contacts with a verified work email."
+  - name: has_mobile
+    type: boolean
+    required: false
+    form: llm
+    label:
+      en_US: Has a mobile number
+    human_description:
+      en_US: "Only contacts with a mobile number."
+    llm_description: "Only contacts with a mobile number."
+  - name: limit
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Number of records
+    human_description:
+      en_US: "Records to return, 1 to 100. Each record costs one FSOME credit."
+    llm_description: "Records to return, 1 to 100. Each record costs one FSOME credit."
+    default: 10
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Next page
+    human_description:
+      en_US: "next_cursor of the previous answer, to read the next page."
+    llm_description: "next_cursor of the previous answer, to read the next page."
+extra:
+  python:
+    source: tools/search_contacts.py

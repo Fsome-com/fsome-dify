@@ -1,0 +1,95 @@
+identity:
+  name: get_signals
+  author: fsome
+  label:
+    en_US: Get signals
+description:
+  human:
+    en_US: "Find recent funding rounds, leadership changes or acquisitions, for all companies or for one."
+  llm: "Find recent funding rounds, leadership changes or acquisitions, for all companies or for one."
+parameters:
+  - name: signal
+    type: select
+    required: true
+    form: llm
+    label:
+      en_US: Signal
+    human_description:
+      en_US: "Which kind of event to find."
+    llm_description: "Which kind of event to find."
+    options:
+      - value: funding_rounds
+        label:
+          en_US: Funding rounds
+      - value: leadership_changes
+        label:
+          en_US: Leadership changes
+      - value: acquisitions
+        label:
+          en_US: Acquisitions
+  - name: company_name
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Company name
+    human_description:
+      en_US: "How the company name starts. For acquisitions this is the buyer."
+    llm_description: "How the company name starts. For acquisitions this is the buyer."
+  - name: countries
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Countries
+    human_description:
+      en_US: "Countries of the company, separated by commas. For acquisitions this is the buyer."
+    llm_description: "Countries of the company, separated by commas. For acquisitions this is the buyer."
+  - name: within
+    type: select
+    required: false
+    form: llm
+    label:
+      en_US: Period
+    human_description:
+      en_US: "How far to look back."
+    llm_description: "How far to look back."
+    default: past90
+    options:
+      - value: past30
+        label:
+          en_US: Past 30 days
+      - value: past90
+        label:
+          en_US: Past 90 days
+      - value: past1y
+        label:
+          en_US: Past year
+      - value: past2y
+        label:
+          en_US: Past 2 years
+      - value: past5y
+        label:
+          en_US: Past 5 years
+  - name: limit
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Number of records
+    human_description:
+      en_US: "Records to return, 1 to 100. Each record costs one FSOME credit."
+    llm_description: "Records to return, 1 to 100. Each record costs one FSOME credit."
+    default: 10
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Next page
+    human_description:
+      en_US: "next_cursor of the previous answer, to read the next page."
+    llm_description: "next_cursor of the previous answer, to read the next page."
+extra:
+  python:
+    source: tools/get_signals.py

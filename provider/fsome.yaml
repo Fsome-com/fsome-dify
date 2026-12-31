@@ -1,0 +1,30 @@
+identity:
+  author: fsome
+  name: fsome
+  label:
+    en_US: FSOME
+  description:
+    en_US: Find and look up business contacts and companies, and follow funding rounds, leadership changes and acquisitions.
+  icon: icon.svg
+  tags:
+    - business
+    - search
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: FSOME API key
+    placeholder:
+      en_US: Your FSOME API key
+    help:
+      en_US: Create a key with the read and enrich scopes in your FSOME account
+    url: https://fsome.com
+tools:
+  - tools/search_contacts.yaml
+  - tools/enrich_contact.yaml
+  - tools/search_companies.yaml
+  - tools/get_signals.yaml
+extra:
+  python:
+    source: provider/fsome.py

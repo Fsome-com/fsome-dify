@@ -1,0 +1,30 @@
+version: 1.0.0
+type: plugin
+author: fsome
+name: fsome
+label:
+  en_US: FSOME
+description:
+  en_US: Find and look up business contacts and companies, and follow funding rounds, leadership changes and acquisitions.
+icon: icon.svg
+created_at: "2026-12-31T12:00:00Z"
+privacy: PRIVACY.md
+repo: https://github.com/Fsome-com/fsome-dify
+tags:
+  - business
+  - search
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/fsome.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
